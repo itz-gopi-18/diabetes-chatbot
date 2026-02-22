@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Sugar Report</title>
+    <style>
+        body{font-family:Arial; background:#f4f7fb; text-align:center;}
+        table{
+            margin:40px auto;
+            border-collapse:collapse;
+            width:60%;
+            background:white;
+        }
+        th, td{
+            padding:12px;
+            border:1px solid #ccc;
+        }
+        th{
+            background:#3498db;
+            color:white;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Weekly Sugar Report</h1>
+
+<table>
+<tr>
+    <th>Sugar Level</th>
+    <th>Date & Time</th>
+</tr>
+
+{% for row in data %}
+<tr>
+    <td>{{ row[0] }}</td>
+    <td>{{ row[1] }}</td>
+</tr>
+{% endfor %}
+</table>
+
+<a href="/">⬅ Back to Assistant</a>
+
+</body>
+</html>

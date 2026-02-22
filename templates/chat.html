@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diabetes AI Assistant</title>
+
+    <style>
+        body{
+            margin:0;
+            font-family:"Segoe UI", Arial, sans-serif;
+            background:#0b0b0b;
+            color:#e5e5e5;
+        }
+
+        .container{
+            width:420px;
+            margin:40px auto;
+        }
+
+        .card{
+            background:#111;
+            padding:25px;
+            border-radius:14px;
+            box-shadow:0 0 40px rgba(0,0,0,0.9);
+            border:1px solid #1f1f1f;
+            text-align:center;
+        }
+
+        h1{
+            margin-top:0;
+            color:#00e5ff;
+            letter-spacing:1px;
+        }
+
+        p.subtitle{
+            color:#888;
+            margin-bottom:10px;
+        }
+
+        input, select{
+            width:100%;
+            padding:12px;
+            margin-top:12px;
+            border-radius:8px;
+            border:1px solid #2a2a2a;
+            background:#0f0f0f;
+            color:#fff;
+            font-size:15px;
+        }
+
+        input:focus, select:focus{
+            outline:none;
+            border-color:#00e5ff;
+            box-shadow:0 0 6px #00e5ff;
+        }
+
+        button{
+            width:100%;
+            padding:12px;
+            margin-top:16px;
+            border-radius:8px;
+            border:none;
+            font-size:16px;
+            background:linear-gradient(90deg,#00e5ff,#00c853);
+            color:#000;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            opacity:0.9;
+        }
+
+        .result{
+            margin-top:22px;
+            text-align:left;
+            background:#0f0f0f;
+            padding:16px;
+            border-radius:10px;
+            border:1px solid #2a2a2a;
+        }
+
+        .label{
+            font-weight:bold;
+            color:#aaa;
+        }
+
+        .badge{
+            padding:5px 12px;
+            border-radius:20px;
+            font-weight:bold;
+            font-size:13px;
+            color:#000;
+        }
+
+        .Low{ background:#00e676; }
+        .Medium{ background:#ffca28; }
+        .High{ background:#ff5252; color:#fff; }
+
+        .top-buttons{
+            display:flex;
+            justify-content:space-between;
+            margin-bottom:15px;
+        }
+
+        .btn{
+            text-decoration:none;
+            padding:8px 14px;
+            border-radius:8px;
+            font-size:13px;
+            font-weight:bold;
+            background:#1c1c1c;
+            color:#fff;
+            border:1px solid #333;
+        }
+
+        .btn:hover{
+            background:#2a2a2a;
+        }
+
+        canvas{
+            margin-top:22px;
+        }
+
+        hr{
+            border:none;
+            border-top:1px solid #2a2a2a;
+            margin:12px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="card">
+
+        <!-- ACTION BUTTONS -->
+        <div class="top-buttons">
+            <a href="/report" class="btn">📊 REPORT</a>
+            <a href="/logout" class="btn">LOGOUT</a>
+        </div>
+
+        <h1>DIABETES AI</h1>
+        <p class="subtitle">Enter sugar level (BMI optional)</p>
+
+        <!-- INPUT FORM -->
+        <form method="post">
+
+            {% if patients %}
+            <select name="patient" required>
+                {% for p in patients %}
+                <option value="{{ p[0] }}">{{ p[0] }}</option>
+                {% endfor %}
+            </select>
+            {% endif %}
+
+            <input type="number" name="sugar"
+                   placeholder="Sugar Level (e.g., 140)" required>
+
+            <input type="number" step="0.01" name="weight"
+                   placeholder="Weight (kg) — optional">
+
+            <input type="number" step="0.01" name="height"
+                   placeholder="Height (m) — optional">
+
+            <button type="submit">PREDICT</button>
+        </form>
+
+        <!-- RESULT -->
+        {% if response %}
+        <div class="result">
+
+            <p><span class="label">TYPE:</span>
+               {{ response.type }}</p>
+
+            <p>
+                <span class="label">RISK:</span>
+                <span class="badge {{ response.risk }}">
+                    {{ response.risk }}
+                </span>
+            </p>
+
+            <p><span class="label">DIET:</span>
+               {{ response.diet }}</p>
+
+            <p><span class="label">EXERCISE:</span>
+               {{ response.exercise }}</p>
+
+            {% if response.bmi %}
+            <hr>
+            <p><span class="label">BMI:</span>
+               {{ response.bmi }}</p>
+
+            <p><span class="label">STATUS:</span>
+               {{ response.bmi_status }}</p>
+
+            <p><span class="label">ADVICE:</span>
+               {{ response.advice }}</p>
+            {% endif %}
+
+        </div>
+
+        <!-- CHART -->
+        <canvas id="chart" width="360" height="220"></canvas>
+
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+            let history = {{ response.history | safe }};
+
+            new Chart(document.getElementById("chart"), {
+                type: "line",
+                data: {
+                    labels: history.map((_, i) => "Day " + (i + 1)),
+                    datasets: [{
+                        label: "Sugar Level",
+                        data: history,
+                        tension: 0.4,
+                        borderWidth: 2,
+                        borderColor: "#00e5ff",
+                        backgroundColor: "rgba(0,229,255,0.1)",
+                        fill: true
+                    }]
+                },
+                options: {
+                    plugins:{ legend:{ labels:{ color:"#fff" }}},
+                    scales:{
+                        x:{ ticks:{ color:"#aaa" }},
+                        y:{ ticks:{ color:"#aaa" }}
+                    }
+                }
+            });
+        </script>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

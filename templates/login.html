@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login - Diabetes AI</title>
+
+    <style>
+        body{
+            background:#f4f7fb;
+            font-family: Arial, sans-serif;
+        }
+
+        .card{
+            width:380px;
+            margin:120px auto;
+            background:white;
+            padding:30px;
+            border-radius:12px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.1);
+            text-align:center;
+        }
+
+        h1{ color:#2c3e50; }
+
+        input{
+            width:90%;
+            padding:12px;
+            margin-top:12px;
+            border-radius:8px;
+            border:1px solid #ccc;
+            font-size:15px;
+        }
+
+        button{
+            background:#3498db;
+            color:white;
+            border:none;
+            padding:12px 25px;
+            margin-top:15px;
+            border-radius:8px;
+            cursor:pointer;
+            font-size:16px;
+        }
+
+        button:hover{
+            background:#2980b9;
+        }
+
+        .register{
+            margin-top:20px;
+            font-size:14px;
+        }
+
+        .register a{
+            color:#3498db;
+            text-decoration:none;
+            font-weight:bold;
+        }
+
+        .register a:hover{
+            text-decoration:underline;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>Patient Login</h1>
+
+    <form method="post">
+        <input type="text" name="username" placeholder="Username" required>
+        <input type="password" name="password" placeholder="Password" required>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <!-- 🔥 REGISTER LINK -->
+    <div class="register">
+        Don’t have an account?
+        <a href="{{ url_for('register') }}">Create New Account</a>
+    </div>
+
+</div>
+
+</body>
+</html>
